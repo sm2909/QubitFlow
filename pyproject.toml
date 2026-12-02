@@ -1,19 +1,23 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "qubitflow"
 version = "0.2.0"
-description = "Cycle-level simulator and scheduler testbed for load/store fault-tolerant quantum architectures (LSQCA-style Line-SAM)"
-readme = "README.md"
-requires-python = ">=3.10"
-dependencies = []
+description = "Reproducible SAM scheduling experiments with primitive-level replay"
+requires-python = ">=3.11"
+dependencies = ["qiskit==2.2.3", "mqt.bench==2.0.1", "pygridsynth==2.0.0", "matplotlib>=3.8", "numpy>=1.26"]
 
 [project.optional-dependencies]
-analysis = ["numpy>=1.24", "pandas>=2.0", "matplotlib>=3.7"]
-qiskit = ["qiskit>=1.0"]
-test = ["pytest>=7", "numpy>=1.24"]
+test = ["pytest>=8"]
 
-[tool.setuptools]
-py-modules = ["qf_core", "qf_policies", "qf_workloads", "experiments", "analyze", "run", "smoke"]
+[project.scripts]
+qubitflow = "qubitflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

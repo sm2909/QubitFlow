@@ -1,0 +1,321 @@
+{
+  "model_version": "study-v1",
+  "parameters": [
+    {
+      "parameter": "code_beat",
+      "value": "d QEC cycles",
+      "source_section": "II-C",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": null
+    },
+    {
+      "parameter": "distance",
+      "value": 15,
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "illustrative, no fidelity claim"
+    },
+    {
+      "parameter": "physical_qubits_per_cell",
+      "value": "2*d^2",
+      "source_section": "study area conversion",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "uniform padding; not a device-exact count"
+    },
+    {
+      "parameter": "move",
+      "value": 1,
+      "source_section": "Fig. 4(d)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "primitive slide"
+    },
+    {
+      "parameter": "long_move",
+      "value": 1,
+      "source_section": "Fig. 4(e)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "connected empty path, independent of path length"
+    },
+    {
+      "parameter": "line_shift",
+      "value": 1,
+      "source_section": "IV-C3; Fig. 11(d)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "every displaced state recorded"
+    },
+    {
+      "parameter": "h",
+      "value": 3,
+      "source_section": "Table I; Fig. 4(c)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "full orientation-restoring H"
+    },
+    {
+      "parameter": "s_and_sdg",
+      "value": 2,
+      "source_section": "Table I; Fig. 4(b)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published + assumption",
+      "assumption": "same inverse-phase cost"
+    },
+    {
+      "parameter": "parity_measurement",
+      "value": 1,
+      "source_section": "Table I; Fig. 4(a)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": null
+    },
+    {
+      "parameter": "cx",
+      "value": 2,
+      "source_section": "VI-A; standard two-parity construction",
+      "source_url": null,
+      "status": "derived",
+      "assumption": "allocated CR auxiliary ancilla, zero-time Pauli correction"
+    },
+    {
+      "parameter": "t_correction",
+      "value": 2,
+      "source_section": "VI-A; Table I",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "derived",
+      "assumption": "long conditional S path always taken"
+    },
+    {
+      "parameter": "preparation_measurement_pauli",
+      "value": 0,
+      "source_section": "Table I; VI-A",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": null
+    },
+    {
+      "parameter": "reaction_delay",
+      "value": 0,
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "one-beat sensitivity"
+    },
+    {
+      "parameter": "orientation_rotation",
+      "value": 3,
+      "source_section": "Fig. 4(c) inspired",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "assumption",
+      "assumption": "only needed for a non-normalized frame; V1 H restores its frame"
+    },
+    {
+      "parameter": "register_slots",
+      "value": 2,
+      "source_section": "IV-C1; Fig. 10",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "K=4/8 rejected without geometry"
+    },
+    {
+      "parameter": "point_cr_cells",
+      "value": 6,
+      "source_section": "IV-C1; Fig. 10(a)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "3 rows x 2 columns"
+    },
+    {
+      "parameter": "line_cr_cells",
+      "value": "2*bank_height",
+      "source_section": "IV-C3; Fig. 10(b)",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "four-bank extension doubles vertical span"
+    },
+    {
+      "parameter": "point_scan_cells",
+      "value": 1,
+      "source_section": "IV-C2",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "per bank"
+    },
+    {
+      "parameter": "line_scan_cells",
+      "value": "bank_width",
+      "source_section": "IV-C3",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": "per bank"
+    },
+    {
+      "parameter": "bank_rounding",
+      "value": "rectangular round-up",
+      "source_section": "IV-C and study geometry",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "assumption",
+      "assumption": "all rounded spare storage charged"
+    },
+    {
+      "parameter": "four_bank_geometry",
+      "value": "two banks per side, vertically stacked",
+      "source_section": "study extension",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "explicit taller CR; not paper reproduction"
+    },
+    {
+      "parameter": "initial_placement",
+      "value": "round-robin bank, row-major cells",
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "sequential profile also available"
+    },
+    {
+      "parameter": "scan_path_ties",
+      "value": "stable BFS coordinates",
+      "source_section": "study reconstruction",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "not the unpublished paper controller"
+    },
+    {
+      "parameter": "bank_reservation",
+      "value": "lease across access transaction",
+      "source_section": "study concurrency model",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "disjoint stationary H/S may overlap"
+    },
+    {
+      "parameter": "cell_route_reservation",
+      "value": "primitive half-open intervals",
+      "source_section": "study concurrency model",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "register/state admission leased until completion"
+    },
+    {
+      "parameter": "factory_period",
+      "value": 15,
+      "source_section": "III-B; VI-A",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published",
+      "assumption": null
+    },
+    {
+      "parameter": "factory_cells",
+      "value": 176,
+      "source_section": "III-B",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "published footprint + assumption",
+      "assumption": "uniform code distance interpretation; 220-cell sensitivity"
+    },
+    {
+      "parameter": "magic_buffers",
+      "value": "2*F",
+      "source_section": "VI-A",
+      "source_url": null,
+      "status": "published",
+      "assumption": "per-factory ownership is assumed"
+    },
+    {
+      "parameter": "initial_magic",
+      "value": 0,
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "startup-full sensitivity"
+    },
+    {
+      "parameter": "factory_backpressure",
+      "value": "pause when full; restart full interval",
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": null
+    },
+    {
+      "parameter": "factory_ports",
+      "value": "F cells",
+      "source_section": "IV-A plus study routing",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "assumption",
+      "assumption": "one per factory"
+    },
+    {
+      "parameter": "delivery_route",
+      "value": 1,
+      "source_section": "study routing",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "shared allocated patch"
+    },
+    {
+      "parameter": "magic_injection_buffer",
+      "value": 1,
+      "source_section": "study routing",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "separate from application registers"
+    },
+    {
+      "parameter": "magic_delivery",
+      "value": 1,
+      "source_section": "Fig. 4(e) plus study routing",
+      "source_url": "https://arxiv.org/html/2412.20486v1",
+      "status": "derived",
+      "assumption": "shares explicit route/port/buffer reservations"
+    },
+    {
+      "parameter": "idealized_supply",
+      "value": "instant refill",
+      "source_section": "diagnostic",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "same buffer identities/routes; excluded from budget frontier"
+    },
+    {
+      "parameter": "prefetch_horizon",
+      "value": "4*K",
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "K,2K,8K sensitivities"
+    },
+    {
+      "parameter": "joint_window",
+      "value": "8*K",
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "16K development sensitivity"
+    },
+    {
+      "parameter": "joint_beam_depth_candidates",
+      "value": [
+        4,
+        2,
+        32
+      ],
+      "source_section": "study contract",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "candidate truncation logged"
+    },
+    {
+      "parameter": "rotation_error",
+      "value": 1e-06,
+      "source_section": "study contract; pygridsynth",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "divide among approximate rotations"
+    }
+  ]
+}

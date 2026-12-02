@@ -1,0 +1,8 @@
+{
+  "layout": "point",
+  "banks": 2,
+  "registers": 2,
+  "spare": 2,
+  "distance": 15,
+  "factories": 1
+}

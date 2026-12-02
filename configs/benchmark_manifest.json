@@ -1,0 +1,227 @@
+[
+  {
+    "family": "cdkm",
+    "seed": 0,
+    "size": 4
+  },
+  {
+    "family": "cdkm",
+    "seed": 0,
+    "size": 8
+  },
+  {
+    "family": "cdkm",
+    "seed": 0,
+    "size": 16
+  },
+  {
+    "family": "hrs",
+    "seed": 0,
+    "size": 2
+  },
+  {
+    "family": "hrs",
+    "seed": 0,
+    "size": 3
+  },
+  {
+    "family": "hrs",
+    "seed": 0,
+    "size": 5
+  },
+  {
+    "family": "parallel_cdkm",
+    "seed": 0,
+    "size": 2
+  },
+  {
+    "family": "parallel_cdkm",
+    "seed": 0,
+    "size": 4
+  },
+  {
+    "family": "parallel_cdkm",
+    "seed": 0,
+    "size": 12
+  },
+  {
+    "family": "qft",
+    "seed": 0,
+    "size": 4
+  },
+  {
+    "family": "qft",
+    "seed": 0,
+    "size": 6
+  },
+  {
+    "family": "qft",
+    "seed": 0,
+    "size": 8
+  },
+  {
+    "family": "ghz",
+    "seed": 0,
+    "size": 16
+  },
+  {
+    "family": "ghz",
+    "seed": 0,
+    "size": 64
+  },
+  {
+    "family": "ghz",
+    "seed": 0,
+    "size": 128
+  },
+  {
+    "family": "graphstate",
+    "seed": 0,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 1,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 2,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 3,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 4,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 5,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 6,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 7,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 8,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 9,
+    "size": 16
+  },
+  {
+    "family": "graphstate",
+    "seed": 0,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 1,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 2,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 3,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 4,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 5,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 6,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 7,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 8,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 9,
+    "size": 32
+  },
+  {
+    "family": "graphstate",
+    "seed": 0,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 1,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 2,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 3,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 4,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 5,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 6,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 7,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 8,
+    "size": 64
+  },
+  {
+    "family": "graphstate",
+    "seed": 9,
+    "size": 64
+  }
+]
