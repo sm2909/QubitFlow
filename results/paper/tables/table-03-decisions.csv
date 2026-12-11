@@ -1,0 +1,7 @@
+component,scheduling_decision
+reordering,Choose the next ready gate
+retention,Choose which register operands to keep or evict
+placement,Choose where to store an evicted qubit
+arbitration,Choose the order of competing memory transfers
+prefetch,Choose a qubit to load before demand
+execution_mode,Choose register-only or mixed register–SAM execution for CX

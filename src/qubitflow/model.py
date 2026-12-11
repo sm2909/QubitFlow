@@ -34,7 +34,17 @@ class Config:
     label: str = "study_model"
     bank_shape: tuple[int, int] | None = None  # (rows, columns), including the scan cells
 
+    bank_lease: str = "transaction"
+    factory_buffers: str = "dedicated"
+    t_correction_beats: int = 2
+
     def __post_init__(self):
+        if self.bank_lease not in {"transaction", "movement"}:
+            raise ModelError("invalid bank lease")
+        if self.factory_buffers not in {"dedicated", "shared"}:
+            raise ModelError("invalid factory buffer ownership")
+        if type(self.t_correction_beats) is not int or self.t_correction_beats not in (1, 2):
+            raise ModelError("T correction must be one expected beat or two taken-path beats")
         if self.layout not in {"point", "line"}:
             raise ModelError("layout must be point or line")
         if self.registers != 2:
@@ -112,11 +122,12 @@ class Circuit:
         return cls(data["name"], data["nqubits"], [Gate(g["id"], g["name"], tuple(g["qubits"]),
                    tuple(g["preds"]), tuple(g.get("clbits", []))) for g in data["gates"]], data.get("metadata", {}))
 
-    def stats(self):
+    def stats(self, t_correction_beats=2):
         depth, weighted = {}, {}
         for g in self.gates:
             depth[g.id] = 1 + max((depth[p] for p in g.preds), default=0)
-            weighted[g.id] = DURATIONS[g.name] + max((weighted[p] for p in g.preds), default=0)
+            duration = 1 + t_correction_beats if g.name in {"t", "tdg"} else DURATIONS[g.name]
+            weighted[g.id] = duration + max((weighted[p] for p in g.preds), default=0)
         counts = Counter(g.name for g in self.gates)
         return {"logical_qubits": self.nqubits, "gate_count": len(self.gates), "gate_counts": dict(counts),
                 "t_count": counts["t"] + counts["tdg"], "dependency_depth": max(depth.values(), default=0),

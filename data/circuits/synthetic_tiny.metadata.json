@@ -1,0 +1,23 @@
+{
+  "compilation_wall_seconds": 0.0019430510001257062,
+  "input_family": "tiny",
+  "logical_qubits": 2,
+  "metadata": {
+    "case": "tiny",
+    "family": "synthetic"
+  },
+  "stats": {
+    "dependency_depth": 2,
+    "dependency_lower_bound": 5,
+    "gate_count": 3,
+    "gate_counts": {
+      "cx": 1,
+      "h": 1,
+      "s": 1
+    },
+    "logical_qubits": 2,
+    "t_count": 0
+  },
+  "status": "ready",
+  "workload": "synthetic_tiny"
+}

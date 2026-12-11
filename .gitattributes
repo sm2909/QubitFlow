@@ -1,0 +1,4 @@
+# Preserve archived bytes and checksums across checkouts.
+/data/circuits/** -text
+/data/raw/** -text
+/data/raw/runs.csv whitespace=cr-at-eol

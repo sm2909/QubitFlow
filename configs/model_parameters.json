@@ -1,5 +1,5 @@
 {
-  "model_version": "study-v1",
+  "model_version": "study-v1-verification",
   "parameters": [
     {
       "parameter": "code_beat",
@@ -7,7 +7,8 @@
       "source_section": "II-C",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": null
+      "assumption": null,
+      "frozen_model_assumption": false
     },
     {
       "parameter": "distance",
@@ -15,7 +16,8 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": "illustrative, no fidelity claim"
+      "assumption": "illustrative, no fidelity claim",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "physical_qubits_per_cell",
@@ -23,7 +25,8 @@
       "source_section": "study area conversion",
       "source_url": null,
       "status": "assumption",
-      "assumption": "uniform padding; not a device-exact count"
+      "assumption": "uniform padding; not a device-exact count",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "move",
@@ -31,7 +34,8 @@
       "source_section": "Fig. 4(d)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "primitive slide"
+      "assumption": "primitive slide",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "long_move",
@@ -39,7 +43,8 @@
       "source_section": "Fig. 4(e)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "connected empty path, independent of path length"
+      "assumption": "connected empty path, independent of path length",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "line_shift",
@@ -47,7 +52,8 @@
       "source_section": "IV-C3; Fig. 11(d)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "every displaced state recorded"
+      "assumption": "every displaced state recorded",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "h",
@@ -55,7 +61,8 @@
       "source_section": "Table I; Fig. 4(c)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "full orientation-restoring H"
+      "assumption": "full orientation-restoring H",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "s_and_sdg",
@@ -63,7 +70,8 @@
       "source_section": "Table I; Fig. 4(b)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published + assumption",
-      "assumption": "same inverse-phase cost"
+      "assumption": "same inverse-phase cost",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "parity_measurement",
@@ -71,7 +79,8 @@
       "source_section": "Table I; Fig. 4(a)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": null
+      "assumption": null,
+      "frozen_model_assumption": false
     },
     {
       "parameter": "cx",
@@ -79,15 +88,17 @@
       "source_section": "VI-A; standard two-parity construction",
       "source_url": null,
       "status": "derived",
-      "assumption": "allocated CR auxiliary ancilla, zero-time Pauli correction"
+      "assumption": "allocated CR auxiliary ancilla, zero-time Pauli correction",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "t_correction",
       "value": 2,
       "source_section": "VI-A; Table I",
       "source_url": "https://arxiv.org/html/2412.20486v1",
-      "status": "derived",
-      "assumption": "long conditional S path always taken"
+      "status": "published + diagnostic assumption",
+      "assumption": "VI-A takes the conditional S branch. Diagnostic t_correction_beats=1 models its expected duration for a half-probability branch.",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "preparation_measurement_pauli",
@@ -95,7 +106,8 @@
       "source_section": "Table I; VI-A",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": null
+      "assumption": null,
+      "frozen_model_assumption": false
     },
     {
       "parameter": "reaction_delay",
@@ -103,7 +115,8 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": "one-beat sensitivity"
+      "assumption": "one-beat sensitivity",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "orientation_rotation",
@@ -111,7 +124,8 @@
       "source_section": "Fig. 4(c) inspired",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "assumption",
-      "assumption": "only needed for a non-normalized frame; V1 H restores its frame"
+      "assumption": "only needed for a non-normalized frame; V1 H restores its frame",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "register_slots",
@@ -119,7 +133,8 @@
       "source_section": "IV-C1; Fig. 10",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "K=4/8 rejected without geometry"
+      "assumption": "K=4/8 rejected without geometry",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "point_cr_cells",
@@ -127,15 +142,17 @@
       "source_section": "IV-C1; Fig. 10(a)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "3 rows x 2 columns"
+      "assumption": "3 rows x 2 columns",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "line_cr_cells",
-      "value": "2*bank_height",
+      "value": "2 * bank_height * max(1, banks // 2)",
       "source_section": "IV-C3; Fig. 10(b)",
       "source_url": "https://arxiv.org/html/2412.20486v1",
-      "status": "published",
-      "assumption": "four-bank extension doubles vertical span"
+      "status": "published + assumption",
+      "assumption": "four-bank extension doubles vertical span",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "point_scan_cells",
@@ -143,7 +160,8 @@
       "source_section": "IV-C2",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "per bank"
+      "assumption": "per bank",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "line_scan_cells",
@@ -151,15 +169,17 @@
       "source_section": "IV-C3",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": "per bank"
+      "assumption": "per bank",
+      "frozen_model_assumption": false
     },
     {
       "parameter": "bank_rounding",
-      "value": "rectangular round-up",
+      "value": "w=max(2,ceil(sqrt(m))); h=max(3,ceil(m/w)+line)",
       "source_section": "IV-C and study geometry",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "assumption",
-      "assumption": "all rounded spare storage charged"
+      "assumption": "m=ceil(n/banks)+spare+(layout==point); line=1 for Line-SAM and 0 for Point-SAM. Explicit bank_shape overrides rounding; all spare cells are charged.",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "four_bank_geometry",
@@ -167,7 +187,8 @@
       "source_section": "study extension",
       "source_url": null,
       "status": "assumption",
-      "assumption": "explicit taller CR; not paper reproduction"
+      "assumption": "explicit taller CR; not paper reproduction",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "initial_placement",
@@ -175,15 +196,17 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": "sequential profile also available"
+      "assumption": "Study default round_robin and two spare cells per bank. Reproduction profile sequential contiguous ranges and zero requested spare. Both skip the initial scan cells.",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "scan_path_ties",
-      "value": "stable BFS coordinates",
+      "value": "sorted neighbors; minimum path length then lexical cell sequence; candidate completion beat then primitive representation",
       "source_section": "study reconstruction",
       "source_url": null,
       "status": "assumption",
-      "assumption": "not the unpublished paper controller"
+      "assumption": "not the unpublished paper controller",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "bank_reservation",
@@ -191,7 +214,8 @@
       "source_section": "study concurrency model",
       "source_url": null,
       "status": "assumption",
-      "assumption": "disjoint stationary H/S may overlap"
+      "assumption": "Default bank_lease=transaction. Diagnostic movement releases each bank after its last shift, slide, load or store. Qubit and register leases continue through completion.",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "cell_route_reservation",
@@ -199,7 +223,8 @@
       "source_section": "study concurrency model",
       "source_url": null,
       "status": "assumption",
-      "assumption": "register/state admission leased until completion"
+      "assumption": "register/state admission leased until completion",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "factory_period",
@@ -207,7 +232,8 @@
       "source_section": "III-B; VI-A",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published",
-      "assumption": null
+      "assumption": null,
+      "frozen_model_assumption": false
     },
     {
       "parameter": "factory_cells",
@@ -215,7 +241,8 @@
       "source_section": "III-B",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "published footprint + assumption",
-      "assumption": "uniform code distance interpretation; 220-cell sensitivity"
+      "assumption": "uniform code distance interpretation; 220-cell sensitivity",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "magic_buffers",
@@ -223,7 +250,8 @@
       "source_section": "VI-A",
       "source_url": null,
       "status": "published",
-      "assumption": "per-factory ownership is assumed"
+      "assumption": "Default factory_buffers=dedicated. Diagnostic shared reserves the lowest unclaimed free slot across all 2F slots. Buffer pair i//2 determines the delivery port.",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "initial_magic",
@@ -231,7 +259,8 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": "startup-full sensitivity"
+      "assumption": "startup-full sensitivity",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "factory_backpressure",
@@ -239,7 +268,8 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": null
+      "assumption": "Reserve an empty destination before production starts. With both slots full, no batch is in progress; after consumption, start a full period.",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "factory_ports",
@@ -247,7 +277,8 @@
       "source_section": "IV-A plus study routing",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "assumption",
-      "assumption": "one per factory"
+      "assumption": "one per factory",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "delivery_route",
@@ -255,7 +286,8 @@
       "source_section": "study routing",
       "source_url": null,
       "status": "assumption",
-      "assumption": "shared allocated patch"
+      "assumption": "shared allocated patch",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "magic_injection_buffer",
@@ -263,7 +295,8 @@
       "source_section": "study routing",
       "source_url": null,
       "status": "assumption",
-      "assumption": "separate from application registers"
+      "assumption": "separate from application registers",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "magic_delivery",
@@ -271,7 +304,8 @@
       "source_section": "Fig. 4(e) plus study routing",
       "source_url": "https://arxiv.org/html/2412.20486v1",
       "status": "derived",
-      "assumption": "shares explicit route/port/buffer reservations"
+      "assumption": "shares explicit route/port/buffer reservations",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "idealized_supply",
@@ -279,7 +313,8 @@
       "source_section": "diagnostic",
       "source_url": null,
       "status": "assumption",
-      "assumption": "same buffer identities/routes; excluded from budget frontier"
+      "assumption": "same buffer identities/routes; excluded from budget frontier",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "prefetch_horizon",
@@ -287,7 +322,8 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": "K,2K,8K sensitivities"
+      "assumption": "K,2K,8K sensitivities",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "joint_window",
@@ -295,7 +331,8 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": "16K development sensitivity"
+      "assumption": "16K development sensitivity",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "joint_beam_depth_candidates",
@@ -307,7 +344,8 @@
       "source_section": "study contract",
       "source_url": null,
       "status": "assumption",
-      "assumption": "candidate truncation logged"
+      "assumption": "candidate truncation logged",
+      "frozen_model_assumption": true
     },
     {
       "parameter": "rotation_error",
@@ -315,7 +353,107 @@
       "source_section": "study contract; pygridsynth",
       "source_url": null,
       "status": "assumption",
-      "assumption": "divide among approximate rotations"
+      "assumption": "divide among approximate rotations",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "fixed_instruction_order",
+      "value": "Qiskit stable DAG topological order",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Source-order lowering is a diagnostic. The paper gives no compiled gate stream for byte-level comparison.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "cpi_denominator",
+      "value": "compiled H, S/Sdg, CX, T/Tdg count",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Inferred normalization for comparing vector bars. Excludes zero-time instructions and movement.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "line_store",
+      "value": "rank legal holes by completion time",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Deterministic reconstruction. Explicit pair co-location from Fig. 12(b) is not a planner constraint.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "point_store",
+      "value": "nearest reachable port, shortest legal store plan",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Exact store destination and tie-breaking reconstructed.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "scan_initial_row",
+      "value": "bank_height // 2",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Reproduction uses the middle row with the right/lower middle selected on even-sized grids. Point scan starts on the CR-facing edge.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "cr_register_positions",
+      "value": "top-right and bottom-right",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Two fixed application registers. Remaining CR cells serve as routed workspace.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "factory_dispatch_order",
+      "value": "earliest available slot by index",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Distinct unreserved filled slot per T/TDG transaction.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "simultaneous_events",
+      "value": "factory completions, application completions, primitive starts",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Zero-duration dependencies drain before advancing time.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "reproduction_gate_policy",
+      "value": "lsqca",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Immediate writeback per VI-A, shorter estimated first CNOT load, lexical plan ties and gate-ID order are controller choices.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "study_policies",
+      "value": "docs/POLICIES.md",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "Eviction, prefetch, admission, search, arbitration and candidate limits are study policies.",
+      "frozen_model_assumption": true
+    },
+    {
+      "parameter": "compiler",
+      "value": "Qiskit 2.2.3, optimization 0, transpiler and synthesis seeds 0",
+      "source_section": "study implementation",
+      "source_url": null,
+      "status": "assumption",
+      "assumption": "External circuits are lowered to the configured Clifford+T basis with conservative wire dependencies.",
+      "frozen_model_assumption": true
     }
   ]
 }

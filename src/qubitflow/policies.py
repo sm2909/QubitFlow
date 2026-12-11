@@ -13,17 +13,21 @@ POLICIES = ["lsqca", "demand_lru", "demand_fnu", "prefetch_lru", "prefetch_fnu",
 class Choice:
     gate: int
     mode: str = "resident"
-    reverse: bool = False
+    reverse: bool | None = False
     store_rank: int = 0
     bank: int | None = None
     writeback: bool = False
     prefetch: bool = False
     jit: bool = False
+    victim: int | None = None
+    prefetch_qubit: int | None = None
 
     @property
     def key(self):
-        return (self.gate, self.mode, self.reverse, self.store_rank, -1 if self.bank is None else self.bank,
-                self.writeback, self.prefetch, self.jit)
+        return (self.gate, self.mode, -1 if self.reverse is None else int(self.reverse), self.store_rank,
+                -1 if self.bank is None else self.bank,
+                self.writeback, self.prefetch, self.jit, -1 if self.victim is None else self.victim,
+                -1 if self.prefetch_qubit is None else self.prefetch_qubit)
 
 
 class Policy:
@@ -70,7 +74,9 @@ class Policy:
 
     def default_choice(self, sim, g):
         # Mixed mode uses a resident operand plus an in-memory operand when possible.
-        return Choice(g.id, "mixed" if self.name in {"lsqca", "combined", "joint"} else "resident",
+        mixed = self.name in {"lsqca", "combined", "joint"} and self.options.get("execution_mode", True)
+        reverse = None if self.options.get("arbitration") == "earliest" else False
+        return Choice(g.id, "mixed" if mixed else "resident", reverse=reverse,
                       prefetch=self.prefetch, writeback=self.immediate_store)
 
     def safe(self, sim, call):
@@ -82,7 +88,8 @@ class Policy:
 
     def evict(self, sim, protected, choice, parent):
         eligible = [q for q,c in sim.state.locations.items() if c in sim.geo.registers and q not in protected
-                    and f"q:{q}" not in sim.locks and c not in sim.locks]
+                    and f"q:{q}" not in sim.locks and c not in sim.locks
+                    and (choice.victim is None or choice.victim == q)]
         if self.fnu:
             def next_use(q):
                 return sim.uses[q][sim.use_index[q]] if sim.use_index[q] < len(sim.uses[q]) else float("inf")
@@ -128,17 +135,37 @@ class Policy:
         missing = [q for q in g.qubits if q not in resident]
         if choice.reverse:
             missing.reverse()
-        if self.name == "lsqca" and not resident:
-            missing.sort(key=lambda q: (self.load_cost(sim,q,g.id),q))
         free = [r for r in sim.geo.registers if r not in sim.state.locations.values() and r not in sim.locks]
+        if free and all(f"bank:{sim.geo.bank_of.get(sim.state.locations[q])}" in sim.locks for q in missing):
+            # Every load leases its source bank. No candidate can pass admission.
+            return None
+        if self.name == "lsqca" and not resident and free:
+            missing.sort(key=lambda q: (self.load_cost(sim,q,g.id),q))
         if not free:
             return self.evict(sim, set(g.qubits),choice,g.id)
+        best = None
         for q in missing:
             plans = [self.safe(sim, lambda r=r: sim.planner.load(sim.state,q,r,sim.now,g.id)) for r in free]
             plans = [p for p in plans if p]
             if plans:
-                return min(plans, key=lambda p:(p.end,repr(p.primitives)))
-        return None
+                plan = min(plans, key=lambda p: (p.end, repr(p.primitives)))
+                if choice.reverse is not None:
+                    return plan
+                if best is None or plan.end < best.end:
+                    best = plan
+        return best
+
+    def prefetch_targets(self, sim, choice, window, protect):
+        horizon = self.options.get("prefetch_horizon",4)*sim.config.registers
+        demand = set(sim.circuit.gates[choice.gate].qubits) if protect else set()
+        seen = demand | sim.prefetched
+        for gate in sim.unfinished(horizon, window):
+            for q in gate.qubits:
+                if q in seen or q not in sim.state.locations:
+                    continue
+                seen.add(q)
+                if sim.state.locations[q] not in sim.geo.registers:
+                    yield gate, q
 
     def do_prefetch(self, sim, choice, window=None, protect=True):
         if not choice.prefetch:
@@ -148,32 +175,25 @@ class Policy:
         free = [r for r in sim.geo.registers if r not in sim.state.locations.values() and r not in sim.locks]
         if not free:
             return None
-        horizon = self.options.get("prefetch_horizon",4)*sim.config.registers
-        future = sim.unfinished(horizon,window)
         demand_qs = set(sim.circuit.gates[choice.gate].qubits) if protect else set()
         # Reserve admission space for every still-missing demanded operand.
         need = sum(sim.state.locations.get(q) not in sim.geo.registers and q not in sim.inflight for q in demand_qs)
         if len(free) <= need:
             return None
-        seen = set()
-        for g in future:
-            for q in g.qubits:
-                if q in seen or q in demand_qs or q in sim.prefetched or q not in sim.state.locations:
-                    continue
-                seen.add(q)
-                if sim.state.locations[q] in sim.geo.registers:
-                    continue
-                for r in free:
-                    plan = self.safe(sim, lambda: sim.planner.load(sim.state,q,r,sim.now,g.id,True))
-                    if plan:
-                        if choice.jit:
-                            # JIT only when a committed gate gives a concrete predicted-use boundary.
-                            due = max((a["plan"].end for a in sim.active if a["plan"].kind == "gate"),default=sim.now)
-                            shift = max(0,due-plan.end)
-                            for p in plan.primitives:
-                                p.start += shift
-                                p.end += shift
-                        return plan
+        for g, q in self.prefetch_targets(sim, choice, window, protect):
+            if choice.prefetch_qubit is not None and q != choice.prefetch_qubit:
+                continue
+            for r in free:
+                plan = self.safe(sim, lambda: sim.planner.load(sim.state,q,r,sim.now,g.id,True))
+                if plan:
+                    if choice.jit:
+                        # JIT only when a committed gate gives a concrete predicted-use boundary.
+                        due = max((a["plan"].end for a in sim.active if a["plan"].kind == "gate"),default=sim.now)
+                        shift = max(0,due-plan.end)
+                        for p in plan.primitives:
+                            p.start += shift
+                            p.end += shift
+                    return plan
         return None
 
     def decide(self, sim, window=None, forced=None):
@@ -186,6 +206,8 @@ class Policy:
                 sim.writebacks.remove((gid,qs))
                 continue
             for q in resident:
+                if f"q:{q}" in sim.locks:
+                    continue
                 plans = sim.planner.stores(sim.state,q,sim.now,gid)
                 for p in plans:
                     if sim.free(p):
@@ -200,7 +222,9 @@ class Policy:
                 return None
             if forced is not None:
                 sim.focus = forced
-            elif self.name == "joint" and self.options.get("lookahead", True) and ranked[0].name not in {"prepare_z", "prepare_x", "reset", "measure", "x", "y", "z", "id"}:
+            elif self.name == "joint" and self.options.get("lookahead", True) and ranked[0].name not in {
+                "prepare_z", "prepare_x", "reset", "measure", "x", "y", "z", "id"
+            }:
                 sim.focus = self.search(sim,window)
             else:
                 # Skip temporarily blocked independent gates, preserving declared order when fixed.
@@ -222,18 +246,50 @@ class Policy:
         if not ranked:
             return []
         baseline = self.default_choice(sim,ranked[0])
+        if self.options.get("matched_search"):
+            baseline = next((choice for g in ranked if self.demand(sim, choice := self.default_choice(sim, g))),
+                            baseline)
         choices = [baseline]
         for g in ranked:
-            choices.append(self.default_choice(sim,g))
+            default = self.default_choice(sim, g)
+            choices.append(default)
+            if self.options.get("matched_search"):
+                if self.options.get("retention", True) and any(
+                    sim.state.locations.get(q) in sim.geo.registers for q in g.qubits
+                ):
+                    choices.append(replace(default, writeback=True))
+                # Only branch on target selection when a prefetch can issue now.
+                if self.demand(sim, default) is None:
+                    prefetch = self.do_prefetch(sim, default, window)
+                    if prefetch is not None:
+                        choices.extend((replace(default, prefetch=False), replace(default, jit=True)))
+                        alternative = next((q for _, q in self.prefetch_targets(sim, default, window, True)
+                                            if q != prefetch.qubit and self.do_prefetch(
+                                                sim, replace(default, prefetch_qubit=q), window) is not None), None)
+                        if alternative is not None:
+                            choices.append(replace(default, prefetch_qubit=alternative))
         for g in ranked:
             if g.name != "cx":
                 continue
+            resident_count = sum(sim.state.locations.get(q) in sim.geo.registers for q in g.qubits)
+            if self.options.get("matched_search") and resident_count == 2:
+                # Both modes dispatch the same resident CX. The choices above
+                # already cover writeback and any currently feasible prefetch.
+                continue
             needs_eviction = any(c in sim.geo.registers and q not in g.qubits for q,c in sim.state.locations.items())
+            if needs_eviction and self.options.get("matched_search"):
+                victims = [q for q, c in sim.state.locations.items() if c in sim.geo.registers and q not in g.qubits]
+                if len(victims) > 1:
+                    choices.extend(replace(self.default_choice(sim, g), victim=q) for q in victims)
             banks = [None] + list(range(sim.config.banks)) if needs_eviction and self.options.get("placement",True) else [None]
             ranks = [0,1] if needs_eviction else [0]
             for bank in banks:
                 choices.append(replace(self.default_choice(sim,g),bank=bank))
-            for mode, reverse, rank, bank, wb, pf, jit in product(["mixed","resident"],[False,True] if self.options.get("arbitration",True) else [False],ranks,banks,
+            modes = ["mixed", "resident"] if self.options.get("execution_mode", True) else ["resident"]
+            orders = [False, True] if self.options.get("arbitration", True) else [False]
+            if self.options.get("arbitration") == "earliest":
+                orders = [None, *orders] if resident_count == 0 else [None]
+            for mode, reverse, rank, bank, wb, pf, jit in product(modes,orders,ranks,banks,
                     [False,True] if self.options.get("retention",True) else [True],
                     [False,True] if self.prefetch else [False],[False,True] if self.prefetch else [False]):
                 if jit and not pf:
@@ -249,7 +305,7 @@ class Policy:
         represented_gates = {baseline.gate}
         represented_banks = set()
         for choice in unique:
-            if len(selected) >= limit:
+            if len(selected) >= (max(2, limit // 2) if self.options.get("matched_search") else limit):
                 break
             if choice.gate not in represented_gates or (choice.bank is not None and choice.bank not in represented_banks):
                 selected.append(choice)
@@ -258,12 +314,22 @@ class Policy:
                     represented_banks.add(choice.bank)
         estimates = {}
         def estimate(choice):
-            key = (choice.gate,choice.mode,choice.reverse,choice.bank,choice.store_rank)
+            key = (choice.gate,choice.mode,choice.reverse,choice.bank,choice.store_rank,choice.victim)
             if key not in estimates:
                 plan = self.demand(sim,choice)
                 estimates[key] = plan.end if plan is not None else float("inf")
             return estimates[key], choice.key
         remaining = sorted((c for c in unique if c not in selected),key=estimate)
+        if self.options.get("matched_search"):
+            # Preserve alternatives from each local decision before spending
+            # the remaining budget on combinations of those alternatives.
+            for field in ("mode", "reverse", "prefetch_qubit", "victim", "prefetch", "writeback", "jit", "store_rank"):
+                alternative = next((c for c in remaining if
+                                    c == replace(baseline, **{field: getattr(c, field)})
+                                    and getattr(c, field) != getattr(baseline, field)), None)
+                if alternative is not None and len(selected) < limit:
+                    selected.append(alternative)
+                    remaining.remove(alternative)
         return selected + remaining[:max(0,limit-len(selected))]
 
     def search(self, sim, outer_window=None):
@@ -273,6 +339,14 @@ class Policy:
                        and a["plan"].parent not in sim.done
                        and (outer_window is None or a["plan"].parent in outer_window)]
         window = set(sorted(window_ids)[:horizon])
+        if self.options.get("matched_search"):
+            # Include the actual greedy action even when the ready gate lies
+            # beyond the original-order window. Its predecessors are complete.
+            ranked = self.ranked(sim, outer_window)
+            for gate in ranked:
+                if self.demand(sim, self.default_choice(sim, gate)) is not None:
+                    window.add(gate.id)
+                    break
         if not window:
             return self.default_choice(sim,self.ranked(sim,outer_window)[0])
         initial_candidates = self.candidates(sim,window)
@@ -285,15 +359,16 @@ class Policy:
         for level in range(depth):
             branches = []
             for node, first in beam:
-                for choice in self.candidates(node,window):
+                choices = initial_candidates if level == 0 else self.candidates(node, window)
+                for choice in choices:
                     sim.candidates_evaluated += 1
                     trial = node.clone(keep_history=False)
                     trial.policy = Policy("combined",{**self.options,"max_prefetch_per_commit":1})
-                    trial.focus = choice
                     trial.wall_start = time.perf_counter()
                     try:
                         steps = 0
                         while choice.gate not in trial.dispatched:
+                            trial.focus = choice
                             trial.step(window)
                             steps += 1
                             if steps > 2000:

@@ -147,5 +147,7 @@ def compile_qiskit(qc: QuantumCircuit, metadata=None, error=1e-6, *, source_orde
 def read_qasm(path, *, source_order=False):
     text = Path(path).read_text()
     qc = qasm3.loads(text) if "OPENQASM 3" in text else qasm2.loads(text)
+    # Qiskit assigns a process-global counter when a QASM file has no name.
+    qc.name = Path(path).stem
     return compile_qiskit(qc, {"source": str(Path(path).resolve()), "family": "external"},
                           source_order=source_order)

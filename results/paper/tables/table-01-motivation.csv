@@ -1,0 +1,13 @@
+workload,metric,lsqca,combined,change_pct,lsqca_run_id,combined_run_id
+bv_n280,loads,152,2,-98.7,bv_n280-line2-f4-lsqca,bv_n280-line2-f4-combined
+bv_n280,stores,152,1,-99.3,bv_n280-line2-f4-lsqca,bv_n280-line2-f4-combined
+bv_n280,displaced_states,1307,1176,-10.0,bv_n280-line2-f4-lsqca,bv_n280-line2-f4-combined
+bv_n280,runtime_beats,822,461,-43.9,bv_n280-line2-f4-lsqca,bv_n280-line2-f4-combined
+adder_n433,loads,3120,2742,-12.1,adder_n433-line2-f4-lsqca,adder_n433-line2-f4-combined
+adder_n433,stores,3120,2740,-12.2,adder_n433-line2-f4-lsqca,adder_n433-line2-f4-combined
+adder_n433,displaced_states,76689,392503,411.8,adder_n433-line2-f4-lsqca,adder_n433-line2-f4-combined
+adder_n433,runtime_beats,29197,31175,6.8,adder_n433-line2-f4-lsqca,adder_n433-line2-f4-combined
+multiplier_n400,loads,216022,149104,-31.0,multiplier_n400-line2-f4-lsqca,multiplier_n400-line2-f4-combined
+multiplier_n400,stores,216022,149102,-31.0,multiplier_n400-line2-f4-lsqca,multiplier_n400-line2-f4-combined
+multiplier_n400,displaced_states,2961261,21775864,635.4,multiplier_n400-line2-f4-lsqca,multiplier_n400-line2-f4-combined
+multiplier_n400,runtime_beats,2010405,2091777,4.0,multiplier_n400-line2-f4-lsqca,multiplier_n400-line2-f4-combined

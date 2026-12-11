@@ -98,6 +98,7 @@ class Simulator:
         self.reserved_magic = set()
         self.waits = {"memory_wait_gate_beats": 0, "contention_wait_gate_beats": 0, "magic_wait_gate_beats": 0}
         self.register_integral = self.buffer_integral = 0
+        self.active_beats = self.stall_beats = 0
         self.max_registers = self.max_buffers = 0
         self.truncations = 0
         self.candidates_evaluated = 0
@@ -164,7 +165,11 @@ class Simulator:
             return
         for f in range(self.config.factories):
             if self.factory_due[f] is None:
-                dest = next((i for i in [2*f, 2*f+1] if not self.buffer[i]), None)
+                slots = range(2*f, 2*f+2)
+                if self.config.factory_buffers == "shared":
+                    slots = range(len(self.buffer))
+                reserved = {slot for slot, due in zip(self.factory_dest, self.factory_due) if due is not None}
+                dest = next((i for i in slots if not self.buffer[i] and i not in reserved), None)
                 if dest is not None:
                     self.factory_dest[f] = dest
                     self.factory_start[f] = self.now
@@ -200,10 +205,18 @@ class Simulator:
             if p.end > p.start:
                 for r in p.resources:
                     self.calendar.setdefault(r, []).append((p.start,p.end))
-        self.active.append({"plan": plan, "tid": tid, "started": set(), "finished": set()})
+        bank_ends = {}
+        if self.config.bank_lease == "movement":
+            for primitive in plan.primitives:
+                if primitive.kind in {"slide", "line_shift", "load", "store"}:
+                    for cell in primitive.resources:
+                        if cell in self.geo.bank_of:
+                            bank_ends[f"bank:{self.geo.bank_of[cell]}"] = primitive.end
+        self.active.append({"plan": plan, "tid": tid, "started": set(), "finished": set(),
+                            "bank_ends": bank_ends})
         if plan.prefetch:
             self.prefetch_since_commit += 1
-        elif (self.policy.name == "joint" and self.focus is not None
+        elif ((self.policy.name == "joint" or self.policy.options.get("matched_search")) and self.focus is not None
               and plan.parent == self.focus.gate and plan.kind in {"load", "store", "scan"}
               and not any(gid == plan.parent for gid, _ in self.writebacks)):
             # Reserve the admitted demand target until dispatch. Replacing the
@@ -245,6 +258,7 @@ class Simulator:
                 self._record(Primitive("factory", self.factory_start[f], due, None,
                                        resources=[f"factory:{f}"], meta={"factory": f, "buffer": idx}))
                 self.factory_due[f] = None
+        self._restart_factories()
         occupied = set(self.state.locations.values())
         changed = True
         while changed:
@@ -292,10 +306,15 @@ class Simulator:
                             self.reserved_magic.remove(idx)
                         a["started"].add(i)
                         changed = True
+            for a in self.active:
+                for bank, end in a["bank_ends"].items():
+                    if end <= self.now and self.locks.get(bank) == a["tid"]:
+                        del self.locks[bank]
             finished = [a for a in self.active if len(a["finished"]) == len(a["plan"].primitives)]
             for a in finished:
                 for r in a["plan"].locks:
-                    self.locks.pop(r, None)
+                    if self.locks.get(r) == a["tid"]:
+                        del self.locks[r]
                 if a["plan"].prefetch:
                     self.prefetched.add(a["plan"].qubit)
                 self.active.remove(a)
@@ -319,6 +338,10 @@ class Simulator:
             raise Deadlock(f"no legal progress at {self.now}; locations={self.state.locations}; locks={self.locks}; focus={self.focus}")
         dt = nxt - self.now
         if self.record_history:
+            if any(len(a["started"]) > len(a["finished"]) for a in self.active):
+                self.active_beats += dt
+            else:
+                self.stall_beats += dt
             self.register_integral += dt * sum(c in self.geo.registers for c in self.state.locations.values())
             self.buffer_integral += dt * sum(self.buffer)
             for g in self.ready():
@@ -331,7 +354,7 @@ class Simulator:
                 self.waits[key] += dt
         self.now = nxt
         self.process()
-        if self.policy.name == "joint" and self.admitted_gate is None:
+        if (self.policy.name == "joint" or self.policy.options.get("matched_search")) and self.admitted_gate is None:
             self.focus = None
 
     def step(self, window=None, forced=None):
@@ -366,7 +389,8 @@ class Simulator:
                    "max_register_occupancy": self.max_registers, "max_buffer_occupancy": self.max_buffers,
                    "scheduler_wall_seconds": time.perf_counter()-self.wall_start,
                    "candidate_truncations": self.truncations, "candidates_evaluated": self.candidates_evaluated,
-                   **self.waits, **self.geo.accounting(), **self.circuit.stats()}
+                   "active_beats": self.active_beats, "stall_beats": self.stall_beats,
+                   **self.waits, **self.geo.accounting(), **self.circuit.stats(self.config.t_correction_beats)}
         if self.config.supply == "finite":
             t = metrics["t_count"]
             production_lb = max(0, (max(0,t-self.config.initial_magic)+self.config.factories-1)//self.config.factories)*self.config.factory_period
@@ -374,10 +398,10 @@ class Simulator:
             production_lb = 0
         if metrics["t_count"]:
             # The last supplied state still needs delivery, parity, reaction, and correction.
-            production_lb += self.config.move_duration + 3 + self.config.reaction
+            production_lb += self.config.move_duration + 1 + self.config.t_correction_beats + self.config.reaction
         metrics["factory_lower_bound"] = production_lb
         metrics["lower_bound"] = max(production_lb, metrics["dependency_lower_bound"])
-        return {"schema": 1, "status": "completed", "label": self.config.label, "config": asdict(self.config),
+        return {"schema": 2, "status": "completed", "label": self.config.label, "config": asdict(self.config),
                 "policy": self.policy.name, "policy_options": self.policy.options, "circuit": self.circuit.to_dict(),
                 "circuit_hash": self.circuit.digest, "metrics": metrics,
                 "initial_locations": self.geo.initial, "final_locations": self.state.locations,

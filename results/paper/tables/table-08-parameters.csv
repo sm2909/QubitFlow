@@ -1,0 +1,10 @@
+parameter,value
+initial_bank_assignment,sequential
+buffer_capacity_per_factory,2
+initial_magic_states,0
+bank_dimensions,approximately square
+hybrid_placement,disabled
+surface_code_distance,15
+factory_period_beats,15
+point_computation_region_cells,6
+line_computation_region,two columns by bank height

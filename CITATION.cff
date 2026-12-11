@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the commit used when referring to this research artifact."
+type: software
+title: "QubitFlow: Gate and Memory Scheduling for Scan-Access Fault-Tolerant Quantum Architectures"
+authors:
+  - name: QubitFlow contributors
+version: 0.2.0
+repository-code: "https://github.com/sm2909/QubitFlow"
+keywords:
+  - fault-tolerant quantum computing
+  - scheduling
+  - scan-access memory
+  - artifact evaluation

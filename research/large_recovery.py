@@ -94,7 +94,9 @@ class CompactCircuit(Circuit):
             self._large_digest = h.hexdigest()
         return self._large_digest
 
-    def stats(self):
+    def stats(self, t_correction_beats=2):
+        if t_correction_beats != 2:
+            return super().stats(t_correction_beats)
         if not hasattr(self, '_large_stats'):
             depth = array('Q', [0]) * len(self.gates)
             weighted = array('Q', [0]) * len(self.gates)
@@ -210,7 +212,8 @@ def available_gib():
 def read_circuit(path):
     # Read the ordinary cached JSON in a separate step so its text buffer is
     # released before the validated circuit is assembled.
-    with path.open() as stream:
+    stream = gzip.open(path, 'rt') if path.suffix == '.gz' else path.open()
+    with stream:
         raw = json.load(stream)
     return CompactCircuit.from_dict(raw)
 

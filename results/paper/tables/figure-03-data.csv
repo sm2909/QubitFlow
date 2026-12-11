@@ -1,0 +1,7 @@
+arm,label,matched_pairs,possible_pairs,completed,timeouts,geomean_speedup,median_scheduler_wall_seconds
+lsqca,LSQCA,27,44,44,0,1.000000000,10.689550279
+combined_no_reordering,No-Reorder,27,44,44,0,1.090395849,11.245248471
+combined,Combined,27,44,39,5,1.418686373,25.256446148
+joint_d1,Lookahead d1,27,44,29,15,1.468209337,399.589919546
+joint_d2,Lookahead d2,27,44,28,16,1.472689904,804.821079616
+joint_d3,Lookahead d3,27,44,27,17,1.478979834,1185.630874436

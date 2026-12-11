@@ -1,0 +1,7 @@
+scope,status,count
+input,completed,1687
+input,failed,46
+input,input_unavailable,165
+input,timeout,262
+paper,completed,1218
+paper,timeout,234

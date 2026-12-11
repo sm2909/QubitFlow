@@ -1,0 +1,8 @@
+decision,behavior
+eviction,Write back resident operands immediately after computation
+store location,Use locality-aware stores including Line-SAM scan-row alignment
+initial assignment,Assign logical qubits sequentially to banks
+in-memory execution,"Support single-qubit operations, mixed CX, and T-related parity in memory"
+memory parallelism,Allow operations in multiple banks subject to reservations
+factory resources,Vary factory count and use finite magic-state buffering
+hybrid placement,Disabled in the study

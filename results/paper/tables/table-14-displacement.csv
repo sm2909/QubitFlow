@@ -1,0 +1,10 @@
+workload,configuration,arm,loads,stores,displaced_states,speedup,status,run_id,lsqca_run_id
+adder_n433,Point2,lsqca,3120,3120,27118,1.000,completed,adder_n433-point2-f4-lsqca,adder_n433-point2-f4-lsqca
+adder_n433,Point2,combined,2270,2268,69726,0.836,completed,adder_n433-point2-f4-combined,adder_n433-point2-f4-lsqca
+adder_n433,Point2,combined_no_reordering,627,625,25964,1.139,completed,adder_n433-point2-f4-combined_no_reordering,adder_n433-point2-f4-lsqca
+adder_n433,Line2,lsqca,3120,3120,76689,1.000,completed,adder_n433-line2-f4-lsqca,adder_n433-line2-f4-lsqca
+adder_n433,Line2,combined,2742,2740,392503,0.937,completed,adder_n433-line2-f4-combined,adder_n433-line2-f4-lsqca
+adder_n433,Line2,combined_no_reordering,578,576,72843,1.225,completed,adder_n433-line2-f4-combined_no_reordering,adder_n433-line2-f4-lsqca
+multiplier_n400,Line2,lsqca,216022,216022,2961261,1.000,completed,multiplier_n400-line2-f4-lsqca,multiplier_n400-line2-f4-lsqca
+multiplier_n400,Line2,combined,149104,149102,21775864,0.961,completed,multiplier_n400-line2-f4-combined,multiplier_n400-line2-f4-lsqca
+multiplier_n400,Line2,combined_no_reordering,52448,52446,3768174,1.176,completed,multiplier_n400-line2-f4-combined_no_reordering,multiplier_n400-line2-f4-lsqca

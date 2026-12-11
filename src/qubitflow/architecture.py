@@ -402,7 +402,7 @@ class Planner:
         token = f"g{gate.id}:magic_mzz"
         builder.emit("t_mzz", 1, [q], res, produces=token)
         builder.emit("reaction", self.cfg.reaction, [q], res, deps=[token])
-        builder.emit("t_correct", 2, [q], res, deps=[token], meta={"logical_end": True, "gate": gate.name})
+        builder.emit("t_correct", self.cfg.t_correction_beats, [q], res, deps=[token], meta={"logical_end": True, "gate": gate.name})
         return builder.plan("gate", q)
 
 
@@ -448,8 +448,8 @@ class Builder:
             for b in {self.geo.bank_of[c] for c in [src, dest] if c in self.geo.bank_of}:
                 scan = self.s.scan[b]
                 if scan == dest:
-                    holes = [c for c in self.geo.banks[b] if self.occupant(c) is None]
-                    new = src if src in holes else min(holes)
+                    new = (src if self.geo.bank_of.get(src) == b else
+                           min(c for c in self.geo.banks[b] if self.occupant(c) is None))
                     self.s.scan[b] = new
                     p.meta.setdefault("scan_updates", {})[str(b)] = new
 

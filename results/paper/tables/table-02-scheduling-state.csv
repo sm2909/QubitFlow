@@ -1,0 +1,5 @@
+symbol,component,information
+D,circuit progress,"Undispatched, active, and completed gates in the dependency DAG"
+P,physical placement,"Logical-qubit locations, register occupancy, empty cells, and bank scan positions"
+R,resource state,"Active operations, pending transfers, reservations, and commitment durations"
+F,factory state,"Available magic states, buffer reservations, and remaining production times"

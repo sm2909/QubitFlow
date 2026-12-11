@@ -1,0 +1,50 @@
+{
+  "compilation_wall_seconds": 0.07480245095212013,
+  "input_family": "lsqca",
+  "input_sha256": "8e7ae59d4f9d3d31c8fed8a19fe36e9542b76f3fc4d873d2662365df1040b0a7",
+  "logical_qubits": 127,
+  "metadata": {
+    "approximate_rotations": 0,
+    "basis": [
+      "h",
+      "s",
+      "sdg",
+      "t",
+      "tdg",
+      "x",
+      "y",
+      "z",
+      "cx",
+      "id"
+    ],
+    "compiled_qasm_sha256": "56ca40d12825db3f9a6705acb14ad9585520d92d588503e5136ad9be4bad7eca",
+    "error_per_rotation": 1e-06,
+    "family": "external",
+    "instruction_order": "source",
+    "mqt_bench": "2.0.1",
+    "optimization_level": 0,
+    "pygridsynth": "2.0.0",
+    "qiskit": "2.2.3",
+    "rotation_error_total": 1e-06,
+    "source": "circuits/ghz_n127.qasm",
+    "source_hash_normalization": "custom gate identifiers renamed in declaration order",
+    "source_qasm_sha256": "abc51daf9f101fe6f5c89f39ff197c977c2df931b91563b122b7b7f7922508eb",
+    "synthesis_seed": 0,
+    "toffoli": "Qiskit 2.2.3 standard exact decomposition; no arithmetic simplification"
+  },
+  "stats": {
+    "dependency_depth": 129,
+    "dependency_lower_bound": 255,
+    "gate_count": 381,
+    "gate_counts": {
+      "cx": 126,
+      "h": 1,
+      "measure": 127,
+      "prepare_z": 127
+    },
+    "logical_qubits": 127,
+    "t_count": 0
+  },
+  "status": "ready",
+  "workload": "ghz_n127"
+}

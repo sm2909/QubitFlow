@@ -1,0 +1,21 @@
+{
+  "compilation_wall_seconds": 0.0026254859985783696,
+  "input_family": "tiny",
+  "logical_qubits": 4,
+  "metadata": {
+    "case": "reuse",
+    "family": "synthetic"
+  },
+  "stats": {
+    "dependency_depth": 5,
+    "dependency_lower_bound": 10,
+    "gate_count": 8,
+    "gate_counts": {
+      "cx": 8
+    },
+    "logical_qubits": 4,
+    "t_count": 0
+  },
+  "status": "ready",
+  "workload": "synthetic_reuse"
+}

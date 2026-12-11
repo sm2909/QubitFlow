@@ -1,0 +1,23 @@
+{
+  "attached_csv_sha256": "94ed2db78e4aaeacbcf448f47074bd178466618abe59c7d2fb92e87f964d541c",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900",
+  "csv_redaction": "Replaced the study directory prefix in 46 traceback fields.",
+  "host_memory_kib": 65542740,
+  "matrix_redaction": "Removed the host field.",
+  "os": "Linux 5.9.0-050900-generic x86_64",
+  "parallel_relaunch": {
+    "large_workers": 16,
+    "logical_cpu_affinity_count": 30,
+    "workers": 30
+  },
+  "qasmbench_commit": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac",
+  "released_csv_sha256": "6d07e9b00fd088bb699476297351c9fd422860912fd7a01761de7b89fd7c78d1",
+  "released_matrix_sha256": "05ca7a4d1dad8f30cac697648f6d3ddd53c4408e00626b98a03af8fa3e8c8a56",
+  "server_extra_large_worker_sha256": "611964a7d7548a8cb212499bfcb99d16e47f252e29747484aa64e776b34b6989",
+  "server_history_adapter_sha256": "e4c3c9b7ca441907ca9049e9e8d0767dbb240f9b45356986f99fa90440dbb13a",
+  "server_jsonl_sha256": "845112ced94aaaf272d93d206196f8acd66746a23ae1dfdb236347379a2d3d24",
+  "server_matrix_sha256": "93540244325c46f821ff6883ce3ec4c53168b73981f986e293c33bb1bb485cab",
+  "server_runner_sha256_at_relaunch": "0aaeabd7313bf9b1521fc44e5a5893e994d58e218401818cf0cddb263cdff488",
+  "server_runner_sha256_at_retrieval": "437299f8d1e0a8ffd8d7c77a5f7c70826a53c873d307373f3aadc30a5f78491e",
+  "simulator_python_source_sha256": "b376eaac16c12b5e62f2d23a92f1614ded3b9916cefb9f9e81451ec613f35bea"
+}

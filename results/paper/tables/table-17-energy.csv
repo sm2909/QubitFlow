@@ -1,0 +1,7 @@
+arm,label,matched_workloads,execution_beats,scheduler_wall_seconds,quantum_kj,classical_kj,total_kj
+lsqca,LSQCA,8,684227,70.973059221,282.24,15.97,298.21
+combined_no_reordering,No-Reorder,8,681907,74.267057186,281.29,16.71,298.00
+combined,Combined,8,416319,297.833983667,171.73,67.01,238.74
+joint_d1,Lookahead d1,8,419957,3184.567060231,173.23,716.53,889.76
+joint_d2,Lookahead d2,8,418232,6309.662254817,172.52,1419.67,1592.19
+joint_d3,Lookahead d3,8,416416,8318.804330608,171.77,1871.73,2043.50

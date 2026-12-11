@@ -30,3 +30,12 @@ research-proofs:
 research-documents: research-proofs
 	$(WORKSPACE_DOC_PY) research/build_raw_report.py
 	$(WORKSPACE_DOC_PY) research/build_insights_report.py
+
+.PHONY: paper paper-verify paper-smoke
+paper:
+	$(PYTHON) research/paper_results.py
+paper-verify:
+	$(PYTHON) research/paper_results.py --verify-archive
+paper-smoke:
+	$(PYTHON) research/run_coordination_study.py artifacts/paper-smoke --suite smoke --workers 2 --save-schedules
+	$(PYTHON) research/paper_results.py --compare-rerun artifacts/paper-smoke/raw-experimental-data.jsonl

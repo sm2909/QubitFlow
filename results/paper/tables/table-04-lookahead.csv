@@ -1,0 +1,5 @@
+parameter,value,meaning
+depth,"1, 2, 3",Successive gate commitments to explore
+beam width,4,Maximum retained states per search level
+candidate limit,12,Maximum candidates per expanded state
+rollout window (gates),16,Gate window evaluated by greedy continuation

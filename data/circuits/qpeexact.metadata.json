@@ -1,0 +1,61 @@
+{
+  "compilation_wall_seconds": 6.349213090026751,
+  "compiled_qasm_sha256": "a8386cccafb7e1e70518da540dcabc2bf067736f453a04515fc20deb548bec9c",
+  "input_family": "mqt",
+  "logical_qubits": 16,
+  "metadata": {
+    "approximate_rotations": 312,
+    "basis": [
+      "h",
+      "s",
+      "sdg",
+      "t",
+      "tdg",
+      "x",
+      "y",
+      "z",
+      "cx",
+      "id"
+    ],
+    "compiled_qasm_sha256": "a8386cccafb7e1e70518da540dcabc2bf067736f453a04515fc20deb548bec9c",
+    "error_per_rotation": 3.205128205128205e-09,
+    "family": "qpeexact",
+    "generator": "mqt.bench.benchmarks.qpeexact.create_circuit",
+    "generator_arguments": {
+      "num_qubits": 16
+    },
+    "mqt_bench": "2.0.1",
+    "optimization_level": 0,
+    "provenance": "MQT Bench (not original QASMBench)",
+    "pygridsynth": "2.0.0",
+    "qiskit": "2.2.3",
+    "rotation_error_total": 1e-06,
+    "seed": 0,
+    "seed_scope": "instance label; generator defaults recorded separately",
+    "size": 16,
+    "source_hash_normalization": "custom gate identifiers renamed in declaration order",
+    "source_qasm_sha256": "bb8f2b00561770cb15cff950ec10a405a724023fe163028aa0d8691ba4822571",
+    "synthesis_seed": 0,
+    "toffoli": "Qiskit 2.2.3 standard exact decomposition; no arithmetic simplification"
+  },
+  "stats": {
+    "dependency_depth": 17691,
+    "dependency_lower_bound": 49000,
+    "gate_count": 70183,
+    "gate_counts": {
+      "cx": 261,
+      "h": 27498,
+      "measure": 15,
+      "prepare_z": 16,
+      "s": 14962,
+      "sdg": 1,
+      "t": 27279,
+      "tdg": 30,
+      "x": 121
+    },
+    "logical_qubits": 16,
+    "t_count": 27309
+  },
+  "status": "ready",
+  "workload": "qpeexact"
+}

@@ -1,0 +1,17 @@
+workload,configuration,arm,loads,stores,displaced_states,speedup,status,run_id,lsqca_run_id
+adder_n433,Point1,combined,,,,,timeout,adder_n433-point1-f4-combined,adder_n433-point1-f4-lsqca
+adder_n433,Point1,combined_no_reordering,594,592,38441,1.188,completed,adder_n433-point1-f4-combined_no_reordering,adder_n433-point1-f4-lsqca
+adder_n433,Point2,combined,2270,2268,69726,0.836,completed,adder_n433-point2-f4-combined,adder_n433-point2-f4-lsqca
+adder_n433,Point2,combined_no_reordering,627,625,25964,1.139,completed,adder_n433-point2-f4-combined_no_reordering,adder_n433-point2-f4-lsqca
+adder_n433,Line1,combined,,,,,timeout,adder_n433-line1-f4-combined,adder_n433-line1-f4-lsqca
+adder_n433,Line1,combined_no_reordering,488,486,212225,1.684,completed,adder_n433-line1-f4-combined_no_reordering,adder_n433-line1-f4-lsqca
+adder_n433,Line2,combined,2742,2740,392503,0.937,completed,adder_n433-line2-f4-combined,adder_n433-line2-f4-lsqca
+adder_n433,Line2,combined_no_reordering,578,576,72843,1.225,completed,adder_n433-line2-f4-combined_no_reordering,adder_n433-line2-f4-lsqca
+multiplier_n400,Point1,combined,,,,,timeout,multiplier_n400-point1-f4-combined,multiplier_n400-point1-f4-lsqca
+multiplier_n400,Point1,combined_no_reordering,34593,34591,2680913,1.221,completed,multiplier_n400-point1-f4-combined_no_reordering,multiplier_n400-point1-f4-lsqca
+multiplier_n400,Point2,combined,,,,,timeout,multiplier_n400-point2-f4-combined,multiplier_n400-point2-f4-lsqca
+multiplier_n400,Point2,combined_no_reordering,50185,50183,1929721,1.200,completed,multiplier_n400-point2-f4-combined_no_reordering,multiplier_n400-point2-f4-lsqca
+multiplier_n400,Line1,combined,,,,,timeout,multiplier_n400-line1-f4-combined,multiplier_n400-line1-f4-lsqca
+multiplier_n400,Line1,combined_no_reordering,43675,43673,1675931,1.605,completed,multiplier_n400-line1-f4-combined_no_reordering,multiplier_n400-line1-f4-lsqca
+multiplier_n400,Line2,combined,149104,149102,21775864,0.961,completed,multiplier_n400-line2-f4-combined,multiplier_n400-line2-f4-lsqca
+multiplier_n400,Line2,combined_no_reordering,52448,52446,3768174,1.176,completed,multiplier_n400-line2-f4-combined_no_reordering,multiplier_n400-line2-f4-lsqca

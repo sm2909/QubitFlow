@@ -1,0 +1,6 @@
+arm,label,decision_making
+lsqca,LSQCA,Reconstructed architecture baseline
+combined,Combined,First admissible greedy plan
+joint_d1,Lookahead d1,Explore up to 1 consecutive gate commitments with greedy rollouts
+joint_d2,Lookahead d2,Explore up to 2 consecutive gate commitments with greedy rollouts
+joint_d3,Lookahead d3,Explore up to 3 consecutive gate commitments with greedy rollouts

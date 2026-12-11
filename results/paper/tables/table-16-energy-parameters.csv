@@ -1,0 +1,7 @@
+parameter,value
+quantum_system_power_w,25000
+classical_cpu_power_proxy_w,225
+surface_code_cycle_us,1.1
+code_distance,15
+code_cycles_per_beat,15
+code_beat_us,16.5

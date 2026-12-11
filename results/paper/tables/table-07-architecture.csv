@@ -1,0 +1,6 @@
+configuration,layout,banks,cr_registers,factories,included_in_results
+Point1,point,1,2,1;2;4,True
+Point2,point,2,2,1;2;4,True
+Line1,line,1,2,1;2;4,True
+Line2,line,2,2,1;2;4,True
+Line4,line,4,2,1;2;4,False

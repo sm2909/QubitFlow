@@ -1,0 +1,72 @@
+{
+  "compilation_wall_seconds": 7.857241941965185,
+  "compiled_qasm_sha256": "aeffba0e1e06a38fe1180a45613cbff57d51a09ff60db40c3a2409f4f882f435",
+  "input_family": "mqt",
+  "logical_qubits": 16,
+  "metadata": {
+    "approximate_rotations": 146,
+    "basis": [
+      "h",
+      "s",
+      "sdg",
+      "t",
+      "tdg",
+      "x",
+      "y",
+      "z",
+      "cx",
+      "id"
+    ],
+    "compiled_qasm_sha256": "aeffba0e1e06a38fe1180a45613cbff57d51a09ff60db40c3a2409f4f882f435",
+    "error_per_rotation": 6.8493150684931506e-09,
+    "family": "qaoa",
+    "generator": "mqt.bench.benchmarks.qaoa.create_circuit",
+    "generator_arguments": {
+      "num_qubits": 16,
+      "repetitions": 2,
+      "seed": 10
+    },
+    "mqt_bench": "2.0.1",
+    "optimization_level": 0,
+    "parameter_binding": {
+      "distribution": "uniform [0, 2*pi)",
+      "rng": "numpy.default_rng",
+      "seed": 10,
+      "values": {
+        "b[0]": 6.006735895579343,
+        "b[1]": 1.304903297657757,
+        "g[0]": 5.205272730965009,
+        "g[1]": 0.9379672423735244
+      }
+    },
+    "provenance": "MQT Bench (not original QASMBench)",
+    "pygridsynth": "2.0.0",
+    "qiskit": "2.2.3",
+    "rotation_error_total": 1e-06,
+    "seed": 0,
+    "seed_scope": "instance label; generator defaults recorded separately",
+    "size": 16,
+    "source_hash_normalization": "custom gate identifiers renamed in declaration order",
+    "source_qasm_sha256": "6cb06080d9ce6afb576e5e1c33e5b67079407cfb77436f8375b660896fe81e12",
+    "synthesis_seed": 0,
+    "toffoli": "Qiskit 2.2.3 standard exact decomposition; no arithmetic simplification"
+  },
+  "stats": {
+    "dependency_depth": 7188,
+    "dependency_lower_bound": 20051,
+    "gate_count": 31899,
+    "gate_counts": {
+      "cx": 228,
+      "h": 12734,
+      "prepare_z": 16,
+      "s": 6212,
+      "sdg": 128,
+      "t": 12524,
+      "x": 57
+    },
+    "logical_qubits": 16,
+    "t_count": 12524
+  },
+  "status": "ready",
+  "workload": "qaoa"
+}
