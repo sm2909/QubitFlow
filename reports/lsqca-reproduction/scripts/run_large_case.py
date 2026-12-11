@@ -9,7 +9,7 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "research"))
 from large_recovery import CompactCircuit, replay
-from trace_history import HistorySimulator
+from trace_history import HistorySimulator, Records as Records
 from qubitflow.frontend import read_qasm
 from qubitflow.model import Config
 
